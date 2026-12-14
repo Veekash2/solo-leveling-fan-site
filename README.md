@@ -3,6 +3,8 @@
 A fan-made React site about *Solo Leveling*, styled like the series' glowing "System" windows.
 
 - **The System:** an interactive status window and Daily Quest. Finish the quest to level up and spend ability points (saved in your browser).
+- **Dungeons:** scan for a gate (ranked E to S from your phone's magnetometer, or a simulated reading), enter it, fight monsters from the D&D 5e SRD API, and earn ability points. Adapted from [Mobile-Dungeons](https://github.com/GoncaloP0710/Mobile-Dungeons) (MIT).
+- **Shadow Focus:** a focus timer where leaving the tab fails the session; finished sessions earn XP, level up your focus and awaken shadow soldiers. Adapted from [shadow-focus-quest](https://github.com/sonnymay/shadow-focus-quest) (MIT).
 - **Hunter ranks, hunters and the shadow army** with original write-ups.
 - **Story timeline** with the late-story spoiler hidden behind a toggle.
 - **Image slots and a gallery** for your own images (see `src/images/README.md`). Image files are git-ignored so they stay on your machine.
@@ -23,6 +25,8 @@ Build with `npm run build`. Every push to `main` deploys to GitHub Pages: https:
 The visual direction came from the [ui-ux-pro-max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) design-system search:
 HUD / sci-fi interface style, a cyan and purple palette, Orbitron + JetBrains Mono fonts, and staggered reveal motion.
 It respects reduced-motion settings and supports keyboard navigation.
+
+See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for licenses and data attribution.
 
 ## Disclaimer
 

@@ -2,12 +2,16 @@ import { useEffect, useState, type CSSProperties } from 'react'
 import { ArrowDown, Eye, EyeOff, Menu, X } from 'lucide-react'
 import { arcs, facts, hunters, ranks, shadows, type Rank } from './data'
 import System from './System'
+import Dungeon from './Dungeon'
+import Focus from './Focus'
 import { Gallery, ImageSlot, imageFor } from './images'
 import { HunterArt, ShadowArt } from './art'
 import './App.css'
 
 const sections = [
   { id: 'system', label: 'System' },
+  { id: 'dungeons', label: 'Dungeons' },
+  { id: 'focus', label: 'Focus' },
   { id: 'hunters', label: 'Hunters' },
   { id: 'shadows', label: 'Shadows' },
   { id: 'gallery', label: 'Gallery' },
@@ -133,6 +137,36 @@ function SystemSection() {
         progress is saved in this browser only.
       </p>
       <System />
+    </section>
+  )
+}
+
+function DungeonSection() {
+  return (
+    <section className="dungeons" id="dungeons" aria-labelledby="dungeons-title">
+      <p className="eyebrow">// A gate has opened</p>
+      <h2 id="dungeons-title">Dungeons</h2>
+      <p className="section-lead">
+        Scan for a gate. Its rank comes from a magnetic-field reading: your phone&apos;s magnetometer if the browser
+        allows it, otherwise a simulated one. Enter the gate, defeat every monster inside, and the System pays you
+        ability points.
+      </p>
+      <Dungeon />
+    </section>
+  )
+}
+
+function FocusSection() {
+  return (
+    <section className="focus" id="focus" aria-labelledby="focus-title-h">
+      <p className="eyebrow">// Train your mind</p>
+      <h2 id="focus-title-h">Shadow Focus</h2>
+      <p className="section-lead">
+        A focus timer with stakes. Pick a session, stay on this tab until it ends, and earn XP. Every focus level
+        awakens more of your shadow army and sends an ability point to your Status window. Leave the tab and the
+        session fails.
+      </p>
+      <Focus />
     </section>
   )
 }
@@ -274,6 +308,8 @@ export default function App() {
         <Hero />
         <About />
         <SystemSection />
+        <DungeonSection />
+        <FocusSection />
         <Ranks />
         <Hunters />
         <Shadows />

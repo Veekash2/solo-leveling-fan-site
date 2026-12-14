@@ -35,6 +35,17 @@ export default function System() {
 
   useEffect(() => { localStorage.setItem(KEY, JSON.stringify(s)) }, [s])
 
+  // Rewards from other features (dungeon raids, focus quests) arrive as 'sl:reward' events.
+  useEffect(() => {
+    const onReward = (e: Event) => {
+      const { points = 0, reason = 'Reward' } = (e as CustomEvent<{ points?: number; reason?: string }>).detail ?? {}
+      setS(prev => ({ ...prev, points: prev.points + points }))
+      setNotice(`${reason}. +${points} ability point${points === 1 ? '' : 's'}.`)
+    }
+    window.addEventListener('sl:reward', onReward)
+    return () => window.removeEventListener('sl:reward', onReward)
+  }, [])
+
   const done = quest.every(q => s.progress[q.id] >= q.goal)
 
   const train = (id: string, step: number, goal: number) => {
