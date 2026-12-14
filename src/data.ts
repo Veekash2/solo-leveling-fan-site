@@ -1,5 +1,7 @@
 // All descriptions are original fan-written summaries.
 
+import type { Motif, ShadowKind } from './art'
+
 export type Rank = 'E' | 'D' | 'C' | 'B' | 'A' | 'S' | 'National'
 
 export interface Hunter {
@@ -11,11 +13,13 @@ export interface Hunter {
   affiliation: string
   bio: string
   skills: string[]
+  motif: Motif
 }
 
 export const hunters: Hunter[] = [
   {
     id: 'jinwoo',
+    motif: 'daggers',
     name: 'Sung Jinwoo',
     korean: '성진우',
     rank: 'E',
@@ -26,6 +30,7 @@ export const hunters: Hunter[] = [
   },
   {
     id: 'haein',
+    motif: 'sword',
     name: 'Cha Hae-in',
     korean: '차해인',
     rank: 'S',
@@ -36,6 +41,7 @@ export const hunters: Hunter[] = [
   },
   {
     id: 'jinho',
+    motif: 'shield',
     name: 'Yoo Jinho',
     korean: '유진호',
     rank: 'D',
@@ -46,6 +52,7 @@ export const hunters: Hunter[] = [
   },
   {
     id: 'gunhee',
+    motif: 'badge',
     name: 'Go Gunhee',
     korean: '고건희',
     rank: 'S',
@@ -56,6 +63,7 @@ export const hunters: Hunter[] = [
   },
   {
     id: 'jongin',
+    motif: 'flame',
     name: 'Choi Jong-in',
     korean: '최종인',
     rank: 'S',
@@ -66,6 +74,7 @@ export const hunters: Hunter[] = [
   },
   {
     id: 'thomas',
+    motif: 'peak',
     name: 'Thomas Andre',
     korean: '토마스 안드레',
     rank: 'National',
@@ -81,14 +90,15 @@ export interface Shadow {
   role: string
   origin: string
   bio: string
+  kind: ShadowKind
 }
 
 export const shadows: Shadow[] = [
-  { name: 'Igris', role: 'Knight commander', origin: 'Job Change trial', bio: 'A red-plumed knight and the first great shadow to kneel. Silent, precise and fiercely loyal.' },
-  { name: 'Iron', role: 'Heavy tank', origin: 'Former A-rank hunter', bio: 'A loud, armored brawler who absorbs punishment so the rest of the army doesn\'t have to.' },
-  { name: 'Tank', role: 'Beast vanguard', origin: 'Ice bear', bio: 'A huge ice bear who charges first and asks questions never.' },
-  { name: 'Tusk', role: 'Mage', origin: 'High orc shaman', bio: 'A powerful orc spellcaster who brings big area magic to the shadow army.' },
-  { name: 'Beru', role: 'Ant king', origin: 'Jeju Island raid', bio: 'A terrifying insect king turned devoted (and very dramatic) servant.' },
+  { name: 'Igris', kind: 'knight', role: 'Knight commander', origin: 'Job Change trial', bio: 'A red-plumed knight and the first great shadow to kneel. Silent, precise and fiercely loyal.' },
+  { name: 'Iron', kind: 'heavy', role: 'Heavy tank', origin: 'Former A-rank hunter', bio: 'A loud, armored brawler who absorbs punishment so the rest of the army doesn\'t have to.' },
+  { name: 'Tank', kind: 'beast', role: 'Beast vanguard', origin: 'Ice bear', bio: 'A huge ice bear who charges first and asks questions never.' },
+  { name: 'Tusk', kind: 'mage', role: 'Mage', origin: 'High orc shaman', bio: 'A powerful orc spellcaster who brings big area magic to the shadow army.' },
+  { name: 'Beru', kind: 'insect', role: 'Ant king', origin: 'Jeju Island raid', bio: 'A terrifying insect king turned devoted (and very dramatic) servant.' },
 ]
 
 export const ranks: { rank: Rank; label: string; text: string }[] = [

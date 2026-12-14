@@ -1,11 +1,11 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { X } from 'lucide-react'
 
 /**
  * Image slots. Drop your own files into `src/images/` (see `src/images/README.md`):
  *   hero.jpg, hunters/<id>.jpg, shadows/<name>.jpg, gallery/<anything>.jpg
  * Any of .jpg .jpeg .png .webp .avif works. Vite picks up new files while `npm run dev` is running.
- * When a slot has no file, the original fallback art shows instead.
+ * When a slot has no file, the original fallback art shows instead (see art.tsx).
  */
 const files = import.meta.glob('./images/**/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG,WEBP,AVIF}', {
   eager: true,
@@ -58,20 +58,19 @@ interface SlotProps {
   ratio?: string
   tone?: 'cyan' | 'purple'
   className?: string
+  /** Shown when no image file exists for this slot. */
+  fallback?: ReactNode
 }
 
 /** Shows `src/images/<slot>.*` if present, otherwise the original fallback art. */
-export function ImageSlot({ slot, alt, ratio = '4 / 3', tone = 'cyan', className = '' }: SlotProps) {
+export function ImageSlot({ slot, alt, ratio = '4 / 3', tone = 'cyan', className = '', fallback }: SlotProps) {
   const url = imageFor(slot)
   return (
     <figure className={`slot ${className}`} style={{ aspectRatio: ratio }}>
       {url ? (
         <img src={url} alt={alt} loading="lazy" decoding="async" />
       ) : (
-        <>
-          <Silhouette tone={tone} />
-          {isDev && <figcaption className="slot-hint">Add src/images/{slot}.jpg</figcaption>}
-        </>
+        fallback ?? <Silhouette tone={tone} />
       )}
     </figure>
   )

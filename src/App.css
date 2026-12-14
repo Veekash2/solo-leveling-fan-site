@@ -202,7 +202,7 @@ section h2 { font-size: clamp(1.6rem, 4vw, 2.6rem); text-transform: uppercase; c
 
 /* ---------- image slots ---------- */
 .slot { position: relative; margin: 0 0 var(--space-2); overflow: hidden; background: #05050f; box-shadow: inset 0 0 0 1px var(--line); }
-.slot img, .slot .silhouette { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.slot img, .slot .silhouette, .slot .art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .shadow .slot { box-shadow: inset 0 0 0 1px rgba(139, 107, 255, .45); }
 .slot::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, transparent 55%, rgba(5, 5, 16, .65)); }
 .slot-hint { position: absolute; left: 8px; bottom: 8px; z-index: 1; margin: 0; padding: 2px 8px; font-size: .7rem; color: var(--cyan); background: rgba(5, 5, 16, .8); box-shadow: inset 0 0 0 1px var(--line); }
