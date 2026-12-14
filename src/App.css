@@ -304,6 +304,20 @@ section h2 { font-size: clamp(1.6rem, 4vw, 2.6rem); text-transform: uppercase; c
 .slot-drop-btn:hover { border-color: var(--cyan); }
 .slot-drop-msg { font-size: .72rem; color: var(--muted); overflow-wrap: anywhere; }
 .slot-drop-hint { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; font: 700 1rem Orbitron, sans-serif; color: #fff; background: rgba(5, 5, 16, .75); pointer-events: none; }
-.hero-drop .slot-drop-bar { position: absolute; left: 50%; bottom: -8px; transform: translateX(-50%); margin: 0; z-index: 2; }
+.hero-drop .slot-drop-bar { position: absolute; left: 50%; top: calc(100% + 24px); transform: translateX(-50%); margin: 0; z-index: 2; white-space: nowrap; }
 .gallery-drop { margin-bottom: var(--space-2); }
 .gallery-drop .slot-drop-bar { margin: 0; }
+
+/* ---------- free-licensed photos ---------- */
+.hero { position: relative; isolation: isolate; }
+.hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background:
+  linear-gradient(90deg, rgba(5, 5, 16, .95) 0%, rgba(5, 5, 16, .75) 45%, rgba(5, 5, 16, .55) 100%),
+  linear-gradient(0deg, var(--bg) 0%, transparent 30%), var(--hero-photo) center / cover no-repeat; }
+.gate-panel.has-photo { background:
+  linear-gradient(180deg, rgba(8, 12, 26, .5), rgba(8, 12, 26, .9) 60%), var(--gate-photo) center / cover no-repeat; }
+.gallery-cap small { display: block; margin-top: 2px; font-size: .68rem; color: var(--muted); text-transform: none; }
+.viewer figcaption a { color: var(--cyan); text-transform: none; }
+.credits { margin-top: var(--space-3); max-width: 72ch; color: var(--muted); font-size: .8rem; }
+.credits summary { cursor: pointer; color: var(--cyan); }
+.credits ul { margin: var(--space-2) 0 0; padding-left: 1.2em; display: grid; gap: 4px; }
+.credits a { color: var(--text); }

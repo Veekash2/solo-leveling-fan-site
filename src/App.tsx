@@ -6,6 +6,7 @@ import Dungeon from './Dungeon'
 import Focus from './Focus'
 import { Gallery, ImageSlot, SlotDrop, imageFor } from './images'
 import { HunterArt, ShadowArt } from './art'
+import { stock, stockById } from './stock'
 import './App.css'
 
 const sections = [
@@ -65,7 +66,7 @@ function Nav() {
 
 function Hero() {
   return (
-    <section className="hero" id="top" aria-labelledby="hero-title">
+    <section className="hero" id="top" aria-labelledby="hero-title" style={{ ['--hero-photo' as string]: `url(${stockById('hero-aurora')?.url})` }}>
       <div className="hero-copy">
         <p className="notice">
           <span className="notice-tag">Notification</span>
@@ -246,7 +247,7 @@ function GallerySection() {
     <section className="gallery-section" id="gallery" aria-labelledby="gallery-title">
       <p className="eyebrow">// Archive</p>
       <h2 id="gallery-title">Gallery</h2>
-      <p className="section-lead">Images added to this site. Select one to view it full size.</p>
+      <p className="section-lead">Free-licensed photos of places that feel like gates and dungeons. Select one to view it full size.</p>
       <Gallery />
     </section>
   )
@@ -323,8 +324,19 @@ export default function App() {
         <p>
           Unofficial fan site, not affiliated with Chugong, DUBU, Redice Studio, D&amp;C Media, Kakao or the anime&apos;s
           producers. <em>Solo Leveling</em> and its characters belong to their owners. All text and artwork here are
-          original fan creations.
+          original fan creations, except the photos listed below, which are used under their free licenses.
         </p>
+        <details className="credits">
+          <summary>Photo credits</summary>
+          <ul>
+            {stock.map(s => (
+              <li key={s.id}>
+                <a href={s.source} target="_blank" rel="noreferrer">{s.title}</a> by {s.author},{' '}
+                <a href={s.licenseUrl} target="_blank" rel="noreferrer">{s.license}</a>
+              </li>
+            ))}
+          </ul>
+        </details>
       </footer>
     </>
   )

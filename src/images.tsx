@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { ImagePlus, X } from 'lucide-react'
+import { creditLine, stockGallery } from './stock'
 
 /**
  * Image slots. Drop your own files into `src/images/` (see `src/images/README.md`):
@@ -26,6 +27,8 @@ export const galleryImages = Object.entries(files)
   .sort(([a], [b]) => a.localeCompare(b))
   .map(([path, url]) => ({
     url,
+    credit: '',
+    source: '',
     caption: path.replace('./images/gallery/', '').replace(/\.[^.]+$/, '').replace(/^\d+[-_ ]*/, '').replace(/[-_]+/g, ' '),
   }))
 
@@ -146,30 +149,20 @@ export function Gallery() {
     if (open === null && d.open) d.close()
   }, [open])
 
-  if (galleryImages.length === 0) {
-    return isDev ? (
-      <>
-        <p className="gallery-empty">
-          No gallery images yet. Drop images on the button below (or put files in <code>src/images/gallery/</code>). They
-          stay on this computer only.
-        </p>
-        <GalleryDrop />
-      </>
-    ) : null
-  }
+  const items = [...galleryImages, ...stockGallery.map(s => ({ url: s.url, caption: s.caption, credit: creditLine(s), source: s.source }))]
 
-  const current = open !== null ? galleryImages[open] : null
-  const step = (d: number) => setOpen(i => (i === null ? i : (i + d + galleryImages.length) % galleryImages.length))
+  const current = open !== null ? items[open] : null
+  const step = (d: number) => setOpen(i => (i === null ? i : (i + d + items.length) % items.length))
 
   return (
     <>
       {isDev && <GalleryDrop />}
       <ul className="gallery">
-        {galleryImages.map((g, i) => (
+        {items.map((g, i) => (
           <li key={g.url}>
             <button className="gallery-item" onClick={() => setOpen(i)} aria-label={`View ${g.caption || `image ${i + 1}`} full size`}>
               <img src={g.url} alt="" loading="lazy" decoding="async" />
-              {g.caption && <span className="gallery-cap">{g.caption}</span>}
+              {g.caption && <span className="gallery-cap">{g.caption}{g.credit && <small>{g.credit}</small>}</span>}
             </button>
           </li>
         ))}
@@ -186,8 +179,11 @@ export function Gallery() {
           <figure>
             <img src={current.url} alt={current.caption || 'Gallery image'} />
             <figcaption>
-              <span>{current.caption}</span>
-              <span className="viewer-count">{(open ?? 0) + 1} / {galleryImages.length}</span>
+              <span>
+                {current.caption}
+                {current.credit && <> · <a href={current.source} target="_blank" rel="noreferrer">{current.credit}</a></>}
+              </span>
+              <span className="viewer-count">{(open ?? 0) + 1} / {items.length}</span>
             </figcaption>
           </figure>
         )}

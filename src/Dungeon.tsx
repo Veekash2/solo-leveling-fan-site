@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { DoorOpen, Radar, RefreshCw, Swords, X } from 'lucide-react'
+import { rankPhoto } from './stock'
 
 /*
  * Gate scanner and dungeon raid.
@@ -283,7 +284,12 @@ export default function Dungeon() {
       </article>
 
       {/* Gate / dungeon panel */}
-      <article className="window gate-panel" aria-labelledby="gate-title" aria-live="polite">
+      <article
+        className={`window gate-panel${gate && !scanning && rankPhoto[gate.rank] ? ' has-photo' : ''}`}
+        aria-labelledby="gate-title"
+        aria-live="polite"
+        style={gate && !scanning && rankPhoto[gate.rank] ? { ['--gate-photo' as string]: `url(${rankPhoto[gate.rank]})` } : undefined}
+      >
         <header className="window-head">
           <span className="blink" aria-hidden="true" />
           <h3 id="gate-title">{inside ? 'Dungeon' : 'Gate'}</h3>
