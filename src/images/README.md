@@ -1,5 +1,11 @@
 # Image slots
 
+**Easiest way:** run `npm run dev`, open the site, and drag an image onto any card, the hero gate or the
+gallery (or use the "Add image" button). It is saved here with the right name. Replacing an image keeps the
+old file as `<name>.replaced-<time>`. The drop controls only exist on the local dev server.
+
+Or copy files in by hand:
+
 Put your own image files here. They show up on the site automatically
 (while `npm run dev` is running, new files appear without a restart).
 Any of `.jpg`, `.jpeg`, `.png`, `.webp`, `.avif` works. File names are not case-sensitive.

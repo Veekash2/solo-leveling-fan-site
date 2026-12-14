@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { X } from 'lucide-react'
+import { ImagePlus, X } from 'lucide-react'
 
 /**
  * Image slots. Drop your own files into `src/images/` (see `src/images/README.md`):
@@ -30,6 +30,62 @@ export const galleryImages = Object.entries(files)
   }))
 
 const isDev = import.meta.env.DEV
+
+/** Dev only: save a dropped or picked image into src/images/<slot> via the Vite dev server. */
+async function uploadToSlot(slot: string, file: File): Promise<string> {
+  if (!/^image\/(jpeg|png|webp|avif)$/.test(file.type)) throw new Error('Use a JPG, PNG, WebP or AVIF image.')
+  const res = await fetch(`/__slot-upload?slot=${encodeURIComponent(slot)}`, { method: 'POST', headers: { 'Content-Type': file.type }, body: file })
+  if (!res.ok) throw new Error(await res.text())
+  return ((await res.json()) as { saved: string }).saved
+}
+
+const gallerySlot = (file: File) =>
+  `gallery/${file.name.replace(/\.[^.]+$/, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || `image-${Date.now()}`}`
+
+/**
+ * Local editing helper, rendered only by `npm run dev` (never in the built site):
+ * drag an image onto the wrapped area, or use the button to pick one.
+ */
+export function SlotDrop({ slot, label, children, className = '' }: { slot: string | ((f: File) => string); label: string; children?: ReactNode; className?: string }) {
+  const [over, setOver] = useState(false)
+  const [msg, setMsg] = useState('')
+  const input = useRef<HTMLInputElement>(null)
+  if (!isDev) return <>{children}</>
+
+  const save = async (files: FileList | null) => {
+    if (!files?.length) return
+    try {
+      for (const f of Array.from(files)) {
+        const saved = await uploadToSlot(typeof slot === 'function' ? slot(f) : slot, f)
+        setMsg(`Saved ${saved}`)
+        if (typeof slot === 'string') break
+      }
+    } catch (e) {
+      setMsg(e instanceof Error ? e.message : 'Upload failed')
+    }
+  }
+
+  return (
+    <div
+      className={`slot-drop${over ? ' is-over' : ''} ${className}`}
+      onDragOver={e => { if (e.dataTransfer.types.includes('Files')) { e.preventDefault(); setOver(true) } }}
+      onDragLeave={() => setOver(false)}
+      onDrop={e => { e.preventDefault(); setOver(false); void save(e.dataTransfer.files) }}
+    >
+      {children}
+      <div className="slot-drop-bar">
+        <button type="button" className="slot-drop-btn" onClick={() => input.current?.click()}>
+          <ImagePlus aria-hidden size={14} /> {label}
+        </button>
+        {msg && <span className="slot-drop-msg" role="status">{msg}</span>}
+      </div>
+      <input ref={input} type="file" accept="image/jpeg,image/png,image/webp,image/avif" multiple={typeof slot !== 'string'} hidden onChange={e => { void save(e.target.files); e.target.value = '' }} />
+      {over && <div className="slot-drop-hint" aria-hidden="true">Drop to save</div>}
+    </div>
+  )
+}
+
+export const GalleryDrop = () => <SlotDrop slot={gallerySlot} label="Add gallery images (or drop here)" className="gallery-drop" />
 
 /** Original placeholder art: a hooded figure with glowing eyes (not any specific character). */
 export function Silhouette({ tone = 'cyan' }: { tone?: 'cyan' | 'purple' }) {
@@ -66,13 +122,15 @@ interface SlotProps {
 export function ImageSlot({ slot, alt, ratio = '4 / 3', tone = 'cyan', className = '', fallback }: SlotProps) {
   const url = imageFor(slot)
   return (
-    <figure className={`slot ${className}`} style={{ aspectRatio: ratio }}>
-      {url ? (
-        <img src={url} alt={alt} loading="lazy" decoding="async" />
-      ) : (
-        fallback ?? <Silhouette tone={tone} />
-      )}
-    </figure>
+    <SlotDrop slot={slot} label={url ? 'Replace image' : 'Add image'}>
+      <figure className={`slot ${className}`} style={{ aspectRatio: ratio }}>
+        {url ? (
+          <img src={url} alt={alt} loading="lazy" decoding="async" />
+        ) : (
+          fallback ?? <Silhouette tone={tone} />
+        )}
+      </figure>
+    </SlotDrop>
   )
 }
 
@@ -90,10 +148,13 @@ export function Gallery() {
 
   if (galleryImages.length === 0) {
     return isDev ? (
-      <p className="gallery-empty">
-        No gallery images yet. Put image files in <code>src/images/gallery/</code> and they appear here, sorted by file
-        name. The file name becomes the caption.
-      </p>
+      <>
+        <p className="gallery-empty">
+          No gallery images yet. Drop images on the button below (or put files in <code>src/images/gallery/</code>). They
+          stay on this computer only.
+        </p>
+        <GalleryDrop />
+      </>
     ) : null
   }
 
@@ -102,6 +163,7 @@ export function Gallery() {
 
   return (
     <>
+      {isDev && <GalleryDrop />}
       <ul className="gallery">
         {galleryImages.map((g, i) => (
           <li key={g.url}>

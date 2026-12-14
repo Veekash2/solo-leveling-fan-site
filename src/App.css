@@ -295,3 +295,15 @@ section h2 { font-size: clamp(1.6rem, 4vw, 2.6rem); text-transform: uppercase; c
 .focus-thumb.is-locked { filter: grayscale(1) brightness(.35); }
 .focus-soldier-text { display: grid; }
 @media (max-width: 900px) { .focus-grid { grid-template-columns: 1fr; } }
+
+/* ---------- local image drop (dev server only) ---------- */
+.slot-drop { position: relative; }
+.slot-drop.is-over { outline: 2px dashed var(--cyan); outline-offset: 4px; }
+.slot-drop-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: -4px 0 var(--space-2); }
+.slot-drop-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 10px; font: 600 .72rem "JetBrains Mono", monospace; color: var(--cyan); background: rgba(79, 216, 255, .08); border: 1px dashed var(--line); cursor: pointer; }
+.slot-drop-btn:hover { border-color: var(--cyan); }
+.slot-drop-msg { font-size: .72rem; color: var(--muted); overflow-wrap: anywhere; }
+.slot-drop-hint { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; font: 700 1rem Orbitron, sans-serif; color: #fff; background: rgba(5, 5, 16, .75); pointer-events: none; }
+.hero-drop .slot-drop-bar { position: absolute; left: 50%; bottom: -8px; transform: translateX(-50%); margin: 0; z-index: 2; }
+.gallery-drop { margin-bottom: var(--space-2); }
+.gallery-drop .slot-drop-bar { margin: 0; }

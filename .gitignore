@@ -34,3 +34,4 @@ src/images/**/*.JPEG
 src/images/**/*.PNG
 src/images/**/*.WEBP
 src/images/**/*.AVIF
+src/images/**/*.replaced-*
