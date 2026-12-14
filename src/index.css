@@ -1,0 +1,44 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+KR:wght@700;900&display=swap');
+
+/* Design system from ui-ux-pro-max: HUD / Sci-Fi FUI style, "Quantum cyan + interference purple" palette
+   (cyan shifted toward System blue), Orbitron headings + JetBrains Mono body, stagger motion. */
+:root {
+  --cyan: #4fd8ff;
+  --blue: #2f7bff;
+  --purple: #8b6bff;
+  --purple-deep: #3b1f8f;
+  --bg: #050510;
+  --bg-2: #0a0c1d;
+  --card: #0e1526;
+  --text: #e0e6ff;
+  --muted: #9aa6c4;
+  --line: rgba(79, 216, 255, .35);
+  --glow: 0 0 12px rgba(79, 216, 255, .55), 0 0 32px rgba(47, 123, 255, .25);
+  --glow-purple: 0 0 14px rgba(139, 107, 255, .6), 0 0 36px rgba(139, 107, 255, .25);
+  --font-head: 'Orbitron', 'Segoe UI', sans-serif;
+  --font-body: 'JetBrains Mono', ui-monospace, monospace;
+  --fast: 160ms;
+  --space-1: 8px; --space-2: 16px; --space-3: 24px; --space-4: 40px; --space-5: 64px; --space-6: 96px;
+
+  color-scheme: dark;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+body { margin: 0; min-width: 320px; }
+svg { display: block; }
+h1, h2, h3 { font-family: var(--font-head); line-height: 1.15; margin: 0; letter-spacing: .02em; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
