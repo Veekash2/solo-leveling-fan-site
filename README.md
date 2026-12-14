@@ -14,7 +14,9 @@ npm install
 npm run dev
 ```
 
-Build with `npm run build`. Stack: React, TypeScript, Vite, lucide-react icons.
+Build with `npm run build`. Every push to `main` deploys to GitHub Pages: https://veekash2.github.io/solo-leveling-fan-site/
+
+ Stack: React, TypeScript, Vite, lucide-react icons.
 
 ## Design
 
