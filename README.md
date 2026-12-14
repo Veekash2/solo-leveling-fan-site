@@ -8,7 +8,7 @@ A fan-made React site about *Solo Leveling*, styled like the series' glowing "Sy
 - **Hunter ranks, hunters and the shadow army** with original write-ups.
 - **Story timeline** with the late-story spoiler hidden behind a toggle.
 - **Animated hero and gallery:** an original night-city scene behind the hero, and six animated anime-style gallery scenes (gate, dungeon corridor, ice cavern, lava rift, shadow legion, System notice).
-- **Free-licensed photos** (CC0 / CC BY, credited in the footer) behind each dungeon rank.
+- **Animated dungeon backgrounds:** each gate rank gets its own scene (E misty forest, D torch-lit corridor, C temple ruins, B ice cavern, A lightning storm, S lava rift).
 - **Animated anime-style card art:** original cel-shaded SVG drawings of each card's role (weapons, emblems, elements, shadow creatures), not the series' character designs.
 - **Image slots and a gallery** for your own images (see `src/images/README.md`). Image files are git-ignored so they stay on your machine.
 

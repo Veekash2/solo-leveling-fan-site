@@ -53,7 +53,3 @@ SOFTWARE.
 ## Monster data
 D&D 5e System Reference Document 5.1, CC-BY-4.0, fetched at runtime from https://www.dnd5eapi.co.
 
-## Photos
-Free-licensed photos in `src/stock/` (CC0 or CC BY), sourced from Wikimedia Commons and StockSnap via Openverse.
-Each photo's title, author, license and source page are listed in `src/stock/credits.json` and in the
-"Photo credits" list in the site footer.

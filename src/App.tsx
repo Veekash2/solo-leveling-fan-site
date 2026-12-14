@@ -6,7 +6,6 @@ import Dungeon from './Dungeon'
 import Focus from './Focus'
 import { Gallery, ImageSlot, imageFor } from './images'
 import { AnimeHunter, AnimeShadow, type HunterScene } from './anime'
-import { stock } from './stock'
 import { HeroScene } from './scenes'
 import './App.css'
 
@@ -325,20 +324,9 @@ export default function App() {
         <p className="footer-big">ARISE</p>
         <p>
           Unofficial fan site, not affiliated with Chugong, DUBU, Redice Studio, D&amp;C Media, Kakao or the anime&apos;s
-          producers. <em>Solo Leveling</em> and its characters belong to their owners. All text and artwork here are
-          original fan creations, except the photos listed below, which are used under their free licenses.
+          producers. <em>Solo Leveling</em> and its characters belong to their owners. All text and artwork here,
+          including every animated drawing, are original fan creations.
         </p>
-        <details className="credits">
-          <summary>Photo credits</summary>
-          <ul>
-            {stock.map(s => (
-              <li key={s.id}>
-                <a href={s.source} target="_blank" rel="noreferrer">{s.title}</a> by {s.author},{' '}
-                <a href={s.licenseUrl} target="_blank" rel="noreferrer">{s.license}</a>
-              </li>
-            ))}
-          </ul>
-        </details>
       </footer>
     </>
   )

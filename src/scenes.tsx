@@ -320,6 +320,109 @@ function SystemNotice() {
   )
 }
 
+function MistForest() {
+  const r = rand(29)
+  const tree = (x: number, base: number, h: number, c: string, k: number) => (
+    <g key={k}>
+      <path d={`M${x} ${base - h}L${x + h * 0.28} ${base - h * 0.45}H${x + h * 0.14}L${x + h * 0.34} ${base}H${x - h * 0.34}L${x - h * 0.14} ${base - h * 0.45}H${x - h * 0.28}Z`} fill={c} stroke={INK} strokeWidth="1.5" strokeLinejoin="round" />
+    </g>
+  )
+  return (
+    <>
+      <defs>
+        <linearGradient id="e-sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#0a1a22" />
+          <stop offset="1" stopColor="#24443e" />
+        </linearGradient>
+      </defs>
+      <rect width="400" height="300" fill="url(#e-sky)" />
+      <circle cx="300" cy="70" r="30" fill="#d8f3e8" opacity=".5" />
+      {Array.from({ length: 12 }, (_, i) => tree(i * 36 + r() * 10, 230, 110 + r() * 50, '#173530', i))}
+      <rect className="sc-fog" x="-60" y="170" width="520" height="60" rx="30" fill="#cfe8e0" opacity=".18" />
+      {Array.from({ length: 9 }, (_, i) => tree(i * 50 - 10 + r() * 14, 300, 130 + r() * 40, '#0b1d1a', i + 20))}
+      <rect className="sc-fog" x="-40" y="240" width="500" height="70" rx="35" fill="#cfe8e0" opacity=".14" style={{ animationDelay: '-4s' }} />
+      {Array.from({ length: 16 }, (_, i) => (
+        <circle key={`f${i}`} className="sc-firefly" cx={r() * 400} cy={140 + r() * 140} r="2" fill="#d9f99d" style={{ animationDelay: `${(r() * 5).toFixed(2)}s`, animationDuration: `${(3 + r() * 3).toFixed(2)}s` }} />
+      ))}
+    </>
+  )
+}
+
+function TempleRuins() {
+  return (
+    <>
+      <defs>
+        <linearGradient id="c-sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#0d1a12" />
+          <stop offset="1" stopColor="#3b3a1c" />
+        </linearGradient>
+      </defs>
+      <rect width="400" height="300" fill="url(#c-sky)" />
+      <Stars w={400} h={120} n={25} seed={31} />
+      <path d="M120 250V110L150 80H250L280 110V250Z" fill="#5c5a3a" stroke={INK} strokeWidth="2.5" strokeLinejoin="round" />
+      <path d="M200 80H250L280 110V250H200Z" fill="#454328" />
+      <path d="M150 80L170 50H230L250 80Z" fill="#6e6b45" stroke={INK} strokeWidth="2.5" strokeLinejoin="round" />
+      <path d="M180 50L188 30H212L220 50Z" fill="#7d7a50" stroke={INK} strokeWidth="2" />
+      <path d="M170 250V170C170 150 230 150 230 170V250Z" fill="#0b0a05" stroke={INK} strokeWidth="2.5" />
+      <ellipse className="sc-pulse" cx="200" cy="205" rx="26" ry="40" fill="#34d399" opacity=".35" />
+      {[[140, 140], [260, 140], [140, 200], [260, 200], [200, 120]].map(([x, y], i) => (
+        <path key={i} className="sc-rune" style={{ animationDelay: `${i * 0.5}s` }} d={`M${x - 6} ${y}L${x} ${y - 8}L${x + 6} ${y}L${x} ${y + 8}Z M${x} ${y - 8}V${y + 8}`} fill="none" stroke="#6ee7b7" strokeWidth="2" />
+      ))}
+      <path d="M40 300V150H80V300Z M320 300V170H360V300Z" fill="#4a4830" stroke={INK} strokeWidth="2" />
+      <path d="M36 150H84V140H36Z M316 170H364V160H316Z" fill="#6e6b45" stroke={INK} strokeWidth="2" />
+      <path className="sc-sway" d="M80 140C96 170 70 200 92 236M322 160C306 190 330 220 310 260M250 80C262 110 246 130 262 160" fill="none" stroke="#2f6b3a" strokeWidth="4" strokeLinecap="round" />
+      <path d="M0 250H400V300H0Z" fill="#1d2414" />
+      <Motes w={400} h={300} n={12} color="#6ee7b7" seed={33} />
+    </>
+  )
+}
+
+function StormCity() {
+  return (
+    <>
+      <defs>
+        <linearGradient id="a-sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#0a0c1c" />
+          <stop offset="1" stopColor="#262c52" />
+        </linearGradient>
+      </defs>
+      <rect width="400" height="300" fill="url(#a-sky)" />
+      <rect className="sc-flash" width="400" height="300" fill="#e0e7ff" />
+      {[[60, 50, 90], [200, 36, 120], [330, 60, 100]].map(([x, y, w], i) => (
+        <g key={i} className="sc-cloud" style={{ animationDelay: `${i * -3}s` }}>
+          <path d={`M${x - w / 2} ${y + 18}C${x - w / 2} ${y} ${x - w / 4} ${y - 14} ${x} ${y - 6}C${x + w / 4} ${y - 18} ${x + w / 2} ${y} ${x + w / 2} ${y + 18}Z`} fill="#3a4170" stroke={INK} strokeWidth="2" />
+        </g>
+      ))}
+      <path className="an-bolt" d="M210 40L180 120L204 122L170 210L236 108L210 106L236 40Z" fill="#fef9c3" stroke={INK} strokeWidth="2.5" strokeLinejoin="round" />
+      <path className="an-bolt" style={{ animationDelay: '1.4s' }} d="M90 60L76 110L90 112L70 170L110 102L96 100L110 60Z" fill="#e0e7ff" stroke={INK} strokeWidth="2" strokeLinejoin="round" />
+      <Skyline w={400} base={300} h={120} seed={35} color="#090b1a" lit="#fde68a" />
+      {Array.from({ length: 40 }, (_, i) => (
+        <path key={i} className="sc-rain" d={`M${(i * 53) % 400} -20l-6 18`} stroke="#a5b4fc" strokeWidth="1.2" opacity=".6" style={{ animationDelay: `${((i * 37) % 100) / 100}s` }} />
+      ))}
+    </>
+  )
+}
+
+/** One animated background per gate rank (E to S), used behind the dungeon panel. */
+export const rankScenes: Record<string, () => ReactNode> = {
+  E: MistForest,
+  D: Corridor,
+  C: TempleRuins,
+  B: IceCavern,
+  A: StormCity,
+  S: LavaRift,
+}
+
+export function RankScene({ rank }: { rank: string }) {
+  const Scene = rankScenes[rank]
+  if (!Scene) return null
+  return (
+    <svg className="gate-scene anime" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+      <Scene />
+    </svg>
+  )
+}
+
 export interface GalleryScene {
   id: string
   caption: string
