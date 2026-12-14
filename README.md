@@ -7,7 +7,8 @@ A fan-made React site about *Solo Leveling*, styled like the series' glowing "Sy
 - **Shadow Focus:** a focus timer where leaving the tab fails the session; finished sessions earn XP, level up your focus and awaken shadow soldiers. Adapted from [shadow-focus-quest](https://github.com/sonnymay/shadow-focus-quest) (MIT).
 - **Hunter ranks, hunters and the shadow army** with original write-ups.
 - **Story timeline** with the late-story spoiler hidden behind a toggle.
-- **Free-licensed photos** (CC0 / CC BY, credited in the footer) behind the hero, each dungeon rank, the gallery, and every hunter and shadow card (matched to the role, e.g. a museum sword, a real bear, an ant).
+- **Free-licensed photos** (CC0 / CC BY, credited in the footer) behind the hero, each dungeon rank and in the gallery.
+- **Animated anime-style card art:** original cel-shaded SVG drawings of each card's role (weapons, emblems, elements, shadow creatures), not the series' character designs.
 - **Image slots and a gallery** for your own images (see `src/images/README.md`). Image files are git-ignored so they stay on your machine.
 
 ## Run it

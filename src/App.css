@@ -310,9 +310,39 @@ section h2 { font-size: clamp(1.6rem, 4vw, 2.6rem); text-transform: uppercase; c
 .credits ul { margin: var(--space-2) 0 0; padding-left: 1.2em; display: grid; gap: 4px; }
 .credits a { color: var(--text); }
 
-/* ---------- card photos (free-licensed) ---------- */
-.slot .card-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.slot .card-photo-cyan { filter: saturate(.85) contrast(1.05); }
-.slot .card-photo-purple { filter: grayscale(.35) contrast(1.1) brightness(.85); }
-.shadow .slot::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(109, 75, 255, .15), rgba(26, 15, 61, .45)); mix-blend-mode: multiply; }
-.card-photo-credit { position: absolute; right: 6px; bottom: 4px; z-index: 2; max-width: calc(100% - 12px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .6rem; color: rgba(255, 255, 255, .75); text-shadow: 0 1px 2px #000; }
+/* ---------- animated anime card art ---------- */
+.slot .anime { position: absolute; inset: 0; width: 100%; height: 100%; }
+.anime * { transform-box: view-box; }
+.an-lines { animation: an-spin 60s linear infinite; }
+.an-halo { animation: an-spin 24s linear infinite reverse; }
+.an-float { animation: an-float 3.6s ease-in-out infinite; }
+.an-float-slow { animation-duration: 5s; }
+.an-glow { animation: an-glow 2.2s ease-in-out infinite; }
+.an-twinkle { animation: an-twinkle 2.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.an-particle { animation: an-rise 5s linear infinite; }
+.an-blink { animation: an-blink 4.5s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.an-eyes { animation: an-eyes 3s ease-in-out infinite; }
+.an-flicker { animation: an-flicker .45s ease-in-out infinite alternate; }
+.an-flicker-b { animation-duration: .6s; animation-delay: -.2s; }
+.an-bolt { animation: an-bolt 3.2s steps(1) infinite; }
+.an-slash { stroke-dasharray: 320; animation: an-slash 2.6s ease-out infinite; }
+.an-sweep { animation: an-sweep 3.4s ease-in-out infinite; }
+.an-smoke { animation: an-smoke 4.5s ease-in infinite; transform-box: fill-box; transform-origin: bottom; }
+@keyframes an-spin { to { transform: rotate(360deg); } }
+@keyframes an-float { 50% { transform: translateY(-6px); } }
+@keyframes an-glow { 50% { opacity: .1; } }
+@keyframes an-twinkle { 0%, 100% { transform: scale(.2); opacity: 0; } 50% { transform: scale(1); opacity: 1; } }
+@keyframes an-rise { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: 1; } 100% { transform: translateY(-120px); opacity: 0; } }
+@keyframes an-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+@keyframes an-eyes { 50% { opacity: .55; } }
+@keyframes an-flicker { from { transform: scale(1, 1) skewX(0deg); } to { transform: scale(.96, 1.06) skewX(-3deg); } }
+@keyframes an-bolt { 0%, 8%, 14%, 100% { opacity: 0; } 4%, 10% { opacity: 1; } }
+@keyframes an-slash { 0% { stroke-dashoffset: 320; opacity: 0; } 20% { opacity: 1; } 45% { stroke-dashoffset: 0; opacity: .9; } 70%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes an-sweep { 0%, 30% { transform: rotate(20deg) translateX(0); } 70%, 100% { transform: rotate(20deg) translateX(240px); } }
+@keyframes an-smoke { 0% { transform: translateY(10px) scaleY(.6); opacity: 0; } 30% { opacity: .4; } 100% { transform: translateY(-70px) scaleY(1.4); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .anime *, .anime { animation: none !important; }
+  .an-bolt, .an-twinkle { opacity: 1; }
+  .an-slash { stroke-dashoffset: 0; opacity: .6; }
+  .an-particle, .an-smoke { opacity: .3; }
+}
