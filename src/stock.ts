@@ -16,7 +16,6 @@ export interface StockPhoto {
 
 export const stock: StockPhoto[] = credits.map(c => ({ ...c, url: urls[`./stock/${c.file}`] }))
 export const stockById = (id: string) => stock.find(s => s.id === id)
-export const stockGallery = stock.filter(s => s.id.startsWith('g-'))
 
 /** One background per gate rank. */
 export const rankPhoto: Record<string, string | undefined> = {
@@ -28,5 +27,4 @@ export const rankPhoto: Record<string, string | undefined> = {
   S: stockById('s-lava')?.url,
 }
 
-export const creditLine = (s: StockPhoto) => `${s.author} · ${s.license}`
 

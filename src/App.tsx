@@ -6,7 +6,8 @@ import Dungeon from './Dungeon'
 import Focus from './Focus'
 import { Gallery, ImageSlot, imageFor } from './images'
 import { AnimeHunter, AnimeShadow, type HunterScene } from './anime'
-import { stock, stockById } from './stock'
+import { stock } from './stock'
+import { HeroScene } from './scenes'
 import './App.css'
 
 const sections = [
@@ -66,7 +67,8 @@ function Nav() {
 
 function Hero() {
   return (
-    <section className="hero" id="top" aria-labelledby="hero-title" style={{ ['--hero-photo' as string]: `url(${stockById('hero-aurora')?.url})` }}>
+    <section className="hero" id="top" aria-labelledby="hero-title">
+      <HeroScene />
       <div className="hero-copy">
         <p className="notice">
           <span className="notice-tag">Notification</span>
@@ -247,7 +249,7 @@ function GallerySection() {
     <section className="gallery-section" id="gallery" aria-labelledby="gallery-title">
       <p className="eyebrow">// Archive</p>
       <h2 id="gallery-title">Gallery</h2>
-      <p className="section-lead">Free-licensed photos of places that feel like gates and dungeons. Select one to view it full size.</p>
+      <p className="section-lead">Animated scenes from a world full of gates. Select one to view it full size.</p>
       <Gallery />
     </section>
   )

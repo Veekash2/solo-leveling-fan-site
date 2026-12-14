@@ -50,66 +50,6 @@
   "source": "https://commons.wikimedia.org/wiki/File:Foggy_Forest_-_Castel_Vittorio,_Liguria.jpg"
  },
  {
-  "id": "g-angkor",
-  "file": "g-angkor.jpg",
-  "caption": "Temple ruins, Angkor",
-  "title": "Temple Ruins-angkor",
-  "author": "David Wilmot from Wimbledon, United Kingdom",
-  "license": "CC BY 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
-  "source": "https://commons.wikimedia.org/w/index.php?curid=1900777"
- },
- {
-  "id": "g-aurora2",
-  "file": "g-aurora2.jpg",
-  "caption": "Aurora over Winterthur",
-  "title": "May 2024 Aurora Borealis in Winterthur, Switzerland 4",
-  "author": "LaJu94",
-  "license": "CC0 1.0",
-  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en/",
-  "source": "https://commons.wikimedia.org/w/index.php?curid=148264550"
- },
- {
-  "id": "g-icecave2",
-  "file": "g-icecave2.jpg",
-  "caption": "Ice cave in Svalbard",
-  "title": "Ice cave in Svalbard",
-  "author": "Mavlyudov Boris",
-  "license": "CC BY 2.5",
-  "licenseUrl": "https://creativecommons.org/licenses/by/2.5/",
-  "source": "https://commons.wikimedia.org/w/index.php?curid=12189810"
- },
- {
-  "id": "g-nebula",
-  "file": "g-nebula.jpg",
-  "caption": "Carina Nebula",
-  "title": "Carina Nebula by ESO",
-  "author": "ESO",
-  "license": "CC BY 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-  "source": "https://commons.wikimedia.org/w/index.php?curid=6283344"
- },
- {
-  "id": "g-seoul",
-  "file": "g-seoul.jpg",
-  "caption": "Seoul Station at dusk",
-  "title": "Seoul Station",
-  "author": "Jongsu Pyeon",
-  "license": "CC BY 3.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
-  "source": "https://commons.wikimedia.org/w/index.php?curid=71442666"
- },
- {
-  "id": "hero-aurora",
-  "file": "hero-aurora.jpg",
-  "caption": "Aurora over Lapland",
-  "title": "Aurora borealis over Lapland (Unsplash)",
-  "author": "Vincent Guth vingtcent",
-  "license": "CC0 1.0",
-  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en/",
-  "source": "https://commons.wikimedia.org/w/index.php?curid=61916445"
- },
- {
   "id": "s-lava",
   "file": "s-lava.jpg",
   "caption": "Lava at night, Hawaii",

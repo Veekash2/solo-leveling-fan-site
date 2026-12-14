@@ -298,9 +298,10 @@ section h2 { font-size: clamp(1.6rem, 4vw, 2.6rem); text-transform: uppercase; c
 
 /* ---------- free-licensed photos ---------- */
 .hero { position: relative; isolation: isolate; }
-.hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background:
-  linear-gradient(90deg, rgba(5, 5, 16, .95) 0%, rgba(5, 5, 16, .75) 45%, rgba(5, 5, 16, .55) 100%),
-  linear-gradient(0deg, var(--bg) 0%, transparent 30%), var(--hero-photo) center / cover no-repeat; }
+.hero-scene { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; }
+.hero::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background:
+  linear-gradient(90deg, rgba(5, 5, 16, .85) 0%, rgba(5, 5, 16, .45) 50%, rgba(5, 5, 16, .15) 100%),
+  linear-gradient(0deg, var(--bg) 0%, transparent 25%); }
 .gate-panel.has-photo { background:
   linear-gradient(180deg, rgba(8, 12, 26, .5), rgba(8, 12, 26, .9) 60%), var(--gate-photo) center / cover no-repeat; }
 .gallery-cap small { display: block; margin-top: 2px; font-size: .68rem; color: var(--muted); text-transform: none; }
@@ -309,6 +310,35 @@ section h2 { font-size: clamp(1.6rem, 4vw, 2.6rem); text-transform: uppercase; c
 .credits summary { cursor: pointer; color: var(--cyan); }
 .credits ul { margin: var(--space-2) 0 0; padding-left: 1.2em; display: grid; gap: 4px; }
 .credits a { color: var(--text); }
+
+/* ---------- animated scenes (hero + gallery) ---------- */
+.gallery-item .scene, .viewer .scene { display: block; width: 100%; height: 100%; }
+.viewer .scene { width: min(86vw, 1000px); height: auto; aspect-ratio: 4 / 3; max-height: 72vh; }
+.sc-star { animation: sc-star 3.4s ease-in-out infinite; }
+.sc-window { animation: sc-window 6s steps(1) infinite; }
+.sc-drift { animation: sc-drift 18s ease-in-out infinite alternate; }
+.sc-drift-b { animation-duration: 24s; animation-direction: alternate-reverse; }
+.sc-pulse { animation: sc-pulse 2.6s ease-in-out infinite; }
+.sc-swirl { animation: an-spin 9s linear infinite; }
+.sc-snow { animation: sc-snow 7s linear infinite; }
+.sc-shine { animation: sc-shine 3s ease-in-out infinite; }
+.sc-lava { animation: sc-lava 1.8s ease-in-out infinite; }
+.sc-fog { animation: sc-fog 9s ease-in-out infinite alternate; }
+.sc-smoke-big { animation: sc-smoke-big 6s ease-in-out infinite; transform-box: fill-box; transform-origin: bottom; }
+.sc-cursor { animation: sc-cursor 1s steps(1) infinite; }
+.sc-scan { animation: sc-scan 3s linear infinite; }
+@keyframes sc-star { 50% { opacity: .2; } }
+@keyframes sc-window { 0%, 40% { opacity: .85; } 50%, 70% { opacity: .1; } 80% { opacity: .85; } }
+@keyframes sc-drift { to { transform: translateX(-160px) translateY(18px); } }
+@keyframes sc-pulse { 50% { opacity: .05; } }
+@keyframes sc-snow { to { transform: translateY(320px) translateX(-30px); } }
+@keyframes sc-shine { 0%, 100% { opacity: .2; } 50% { opacity: 1; } }
+@keyframes sc-lava { 50% { stroke: #fde68a; opacity: .7; } }
+@keyframes sc-fog { to { transform: translateX(40px); } }
+@keyframes sc-smoke-big { 50% { transform: translateY(-10px) scale(1.15); opacity: .4; } }
+@keyframes sc-cursor { 50% { opacity: 0; } }
+@keyframes sc-scan { from { transform: translateY(0); } to { transform: translateY(106px); } }
+@media (prefers-reduced-motion: reduce) { .hero-scene *, .scene * { animation: none !important; } }
 
 /* ---------- animated anime card art ---------- */
 .slot .anime { position: absolute; inset: 0; width: 100%; height: 100%; }

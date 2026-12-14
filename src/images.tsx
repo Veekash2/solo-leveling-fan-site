@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { X } from 'lucide-react'
-import { creditLine, stockGallery } from './stock'
+import { galleryScenes, SceneSvg } from './scenes'
 
 /**
  * Image slots. Drop your own files into `src/images/` (see `src/images/README.md`):
@@ -79,7 +79,9 @@ export function ImageSlot({ slot, alt, ratio = '4 / 3', tone = 'cyan', className
   )
 }
 
-/** Grid of everything in src/images/gallery, with a full-size viewer. Hidden on a published site when empty. */
+type GalleryItem = { key: string; caption: string; url?: string; scene?: (typeof galleryScenes)[number] }
+
+/** Animated anime-style scenes, plus any local images in src/images/gallery, with a full-size viewer. */
 export function Gallery() {
   const [open, setOpen] = useState<number | null>(null)
   const dialog = useRef<HTMLDialogElement>(null)
@@ -91,7 +93,10 @@ export function Gallery() {
     if (open === null && d.open) d.close()
   }, [open])
 
-  const items = [...galleryImages, ...stockGallery.map(s => ({ url: s.url, caption: s.caption, credit: creditLine(s), source: s.source }))]
+  const items: GalleryItem[] = [
+    ...galleryImages.map(g => ({ key: g.url, caption: g.caption, url: g.url })),
+    ...galleryScenes.map(s => ({ key: s.id, caption: s.caption, scene: s })),
+  ]
 
   const current = open !== null ? items[open] : null
   const step = (d: number) => setOpen(i => (i === null ? i : (i + d + items.length) % items.length))
@@ -100,10 +105,10 @@ export function Gallery() {
     <>
       <ul className="gallery">
         {items.map((g, i) => (
-          <li key={g.url}>
+          <li key={g.key}>
             <button className="gallery-item" onClick={() => setOpen(i)} aria-label={`View ${g.caption || `image ${i + 1}`} full size`}>
-              <img src={g.url} alt="" loading="lazy" decoding="async" />
-              {g.caption && <span className="gallery-cap">{g.caption}{g.credit && <small>{g.credit}</small>}</span>}
+              {g.scene ? <SceneSvg scene={g.scene} /> : <img src={g.url} alt="" loading="lazy" decoding="async" />}
+              {g.caption && <span className="gallery-cap">{g.caption}</span>}
             </button>
           </li>
         ))}
@@ -118,12 +123,9 @@ export function Gallery() {
       >
         {current && (
           <figure>
-            <img src={current.url} alt={current.caption || 'Gallery image'} />
+            {current.scene ? <SceneSvg scene={current.scene} label={current.caption} /> : <img src={current.url} alt={current.caption || 'Gallery image'} />}
             <figcaption>
-              <span>
-                {current.caption}
-                {current.credit && <> · <a href={current.source} target="_blank" rel="noreferrer">{current.credit}</a></>}
-              </span>
+              <span>{current.caption}</span>
               <span className="viewer-count">{(open ?? 0) + 1} / {items.length}</span>
             </figcaption>
           </figure>
