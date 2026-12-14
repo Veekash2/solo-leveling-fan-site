@@ -4,7 +4,7 @@ import { arcs, facts, hunters, ranks, shadows, type Rank } from './data'
 import System from './System'
 import Dungeon from './Dungeon'
 import Focus from './Focus'
-import { Gallery, ImageSlot, SlotDrop, imageFor } from './images'
+import { Gallery, ImageSlot, imageFor } from './images'
 import { HunterArt, ShadowArt } from './art'
 import { cardFocus, cardPhoto, stock, stockById } from './stock'
 import './App.css'
@@ -88,11 +88,9 @@ function Hero() {
       <div className="gate" aria-hidden="true">
         <div className="gate-ring" />
         <div className="gate-ring r2" />
-        <SlotDrop slot="hero" label={imageFor('hero') ? 'Replace hero image' : 'Add hero image'} className="hero-drop">
-          <div className="gate-core">
-            {imageFor('hero') && <img src={imageFor('hero')} alt="" />}
-          </div>
-        </SlotDrop>
+        <div className="gate-core">
+          {imageFor('hero') && <img src={imageFor('hero')} alt="" />}
+        </div>
         <span className="arise">ARISE</span>
       </div>
       <a href="#about" className="scroll-cue" aria-label="Scroll to about">
