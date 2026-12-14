@@ -6,7 +6,7 @@ import Dungeon from './Dungeon'
 import Focus from './Focus'
 import { Gallery, ImageSlot, SlotDrop, imageFor } from './images'
 import { HunterArt, ShadowArt } from './art'
-import { stock, stockById } from './stock'
+import { cardFocus, cardPhoto, stock, stockById } from './stock'
 import './App.css'
 
 const sections = [
@@ -144,6 +144,18 @@ function SystemSection() {
   )
 }
 
+/** Free-licensed photo for a card, falling back to the original SVG art. */
+function CardPhoto({ id, art, tone = 'cyan' }: { id: string; art: React.ReactNode; tone?: 'cyan' | 'purple' }) {
+  const p = cardPhoto(id)
+  if (!p) return <>{art}</>
+  return (
+    <>
+      <img className={`card-photo card-photo-${tone}`} src={p.url} alt="" loading="lazy" decoding="async" style={{ objectPosition: cardFocus[id] ?? '50% 50%' }} />
+      <span className="card-photo-credit">{p.caption} · {p.author}, {p.license}</span>
+    </>
+  )
+}
+
 function DungeonSection() {
   return (
     <section className="dungeons" id="dungeons" aria-labelledby="dungeons-title">
@@ -202,7 +214,7 @@ function Hunters() {
       <ul className="cards">
         {hunters.map((h, i) => (
           <li className="card reveal" style={stagger(i)} key={h.id}>
-            <ImageSlot slot={`hunters/${h.id}`} alt={h.name} ratio="16 / 10" fallback={<HunterArt motif={h.motif} rank={h.rank} id={h.id} />} />
+            <ImageSlot slot={`hunters/${h.id}`} alt={h.name} ratio="16 / 10" fallback={<CardPhoto id={h.id} art={<HunterArt motif={h.motif} rank={h.rank} id={h.id} />} />} />
             <div className="card-top">
               <span className={rankClass(h.rank)} title={`${h.rank} rank`}>{h.rank === 'National' ? 'N' : h.rank}</span>
               <span className="korean" lang="ko">{h.korean}</span>
@@ -230,7 +242,7 @@ function Shadows() {
       <ul className="shadow-grid">
         {shadows.map((s, i) => (
           <li className="shadow reveal" style={stagger(i)} key={s.name}>
-            <ImageSlot slot={`shadows/${s.name.toLowerCase()}`} alt={s.name} ratio="1 / 1" tone="purple" fallback={<ShadowArt kind={s.kind} id={s.name.toLowerCase()} />} />
+            <ImageSlot slot={`shadows/${s.name.toLowerCase()}`} alt={s.name} ratio="1 / 1" tone="purple" fallback={<CardPhoto id={s.name.toLowerCase()} tone="purple" art={<ShadowArt kind={s.kind} id={s.name.toLowerCase()} />} />} />
             <h3>{s.name}</h3>
             <p className="title">{s.role}</p>
             <p className="meta">Origin: {s.origin}</p>
